@@ -8,6 +8,18 @@
 
 **Python 3.10+** · **Standard library only** · **Offline demo** · **Zero to two retries**
 
+## What if the answer is right but the format is wrong?
+
+A calendar importer requires a field called `meeting_date`. A reply containing only `date` will fail a validator that checks the exact key. Give the generator the correction and accept a second reply only if the field and its value pass the same test.
+
+- **Invoice import** — Check that a total equals the sum of the provided rows before passing it to a spreadsheet.
+- **Multiple choice** — Allow only one of the listed choices. Flag a paragraph of explanation when the next step expects a single letter.
+
+> [!TIP]
+> Run `python demo.py` and read [the validator](demo.py) to see why the first reply is rejected despite correct arithmetic.
+
+Your validator defines the guarantee. Checking the field name alone cannot establish that the date is correct.
+
 ## Try the shipping example
 
 A warehouse sends 22 units in one box and 17 in another. Both replies below get the arithmetic right. Only one can be imported.
