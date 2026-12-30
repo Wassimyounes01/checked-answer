@@ -20,6 +20,18 @@ A calendar importer requires a field called `meeting_date`. A reply containing o
 
 Your validator defines the guarantee. Checking the field name alone cannot establish that the date is correct.
 
+## Stop the wrong product code from entering a catalog
+
+An AI writing a catalog entry from a buyer’s request might choose a code for another color. Checking the shape of the code alone would let it through.
+
+**Worked example** — Supply a trusted mapping where the blue mug is `M17` and the green mug is `M71`. Ask for the blue mug’s code alone. Have your validator compare the entire reply with the known value. A first response of `M71` should fail. Have the validator explain that the returned code belongs to the wrong color. An empty diagnostic stops the retry. A corrected `M17` can pass on the default retry.
+
+**What you gain** — Inspect both attempt records and confirm only the passing code reaches the next step. If both answers fail, hold the import.
+
+**When to keep it simple** — Use a direct lookup when the item is already identified. This helps when a larger generation step feeds a strict downstream field.
+
+[Compare related tools](../../../genesis-suite/blob/codex/initial-release/TOOLS.md) · [Test against your current workflow](../../../genesis-suite/blob/codex/initial-release/WORKFLOWS.md)
+
 ## Try the shipping example
 
 A warehouse sends 22 units in one box and 17 in another. Both replies below get the arithmetic right. Only one can be imported.
